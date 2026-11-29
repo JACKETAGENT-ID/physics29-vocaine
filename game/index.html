@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demolition Yard — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="yard">
+  <canvas id="stage" width="1280" height="720"></canvas>
+  <header id="hud">
+    <div class="brand">DEMOLITION <span>YARD</span></div>
+    <div class="meters">
+      <div class="meter"><label>SCORE</label><b id="score">0</b></div>
+      <div class="meter"><label>PARTS</label><b id="parts">0</b></div>
+      <div class="meter"><label>CANNONBALLS</label><b id="shells">∞</b></div>
+      <div class="meter"><label>TARGET</label><b id="target">—</b></div>
+    </div>
+    <div class="mode"><span id="modeLabel">SANDBOX</span></div>
+  </header>
+  <nav id="toolbar" aria-label="Build toolbar">
+    <div class="group" id="partGroup">
+      <button data-part="crate" class="picked" title="Wood crate (1)">🪵 Crate</button>
+      <button data-part="beam" title="Long beam (2)">▬ Beam</button>
+      <button data-part="steel" title="Heavy steel block (3)">▮ Steel</button>
+      <button data-part="barrel" title="Explosive barrel (4)">🛢 Barrel</button>
+      <button data-part="ball" title="Boulder (5)">● Boulder</button>
+    </div>
+    <div class="group" id="presetGroup">
+      <button data-preset="tower" title="Build a tower (T)">Tower</button>
+      <button data-preset="pyramid" title="Build a pyramid (P)">Pyramid</button>
+      <button data-preset="wall" title="Build a wall (W)">Wall</button>
+      <button data-preset="bridge" title="Build a bridge (B)">Bridge</button>
+    </div>
+    <div class="group">
+      <button id="btnChallenge" title="Challenge: knock the tower down with 5 shells (C)">★ Challenge</button>
+      <button id="btnClear" title="Clear the yard (X)">Clear</button>
+      <button id="btnSound" title="Toggle sound (M)">♪ Sound</button>
+    </div>
+    <div class="hint">Click to place · drag parts · ← → crane · ↑ ↓ cannon · Space fire · R wrecking ball</div>
+  </nav>
+  <div id="toast"></div>
+  <div id="help">
+    <h1>DEMOLITION YARD</h1>
+    <p>Stack crates, beams, steel and live barrels into anything you like —
+    then bring it down with the wrecking ball and the cannon.</p>
+    <p><b>Build:</b> pick a part, click the yard to drop it. Drag any piece to move it.
+    Presets raise a tower, pyramid, wall or bridge in one click.</p>
+    <p><b>Demolish:</b> steer the crane with <b>←</b> <b>→</b>, drag the ball and let go.
+    Aim the cannon with <b>↑</b> <b>↓</b>, fire with <b>Space</b>. Barrels explode —
+    chain them for big points.</p>
+    <p><b>Challenge:</b> five shells, one seeded tower, 1,500 points to clear it.</p>
+    <button id="btnPlay">START BUILDING</button>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

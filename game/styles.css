@@ -1,0 +1,59 @@
+/* Demolition Yard — yard styling: dusk sky, steel toolbar, chunky HUD. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #14161c; overflow: hidden; }
+body { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: #f2ede3; }
+#yard { position: relative; width: 100vw; height: 100vh; }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+#hud {
+  position: absolute; top: 0; left: 0; right: 0; height: 56px;
+  display: flex; align-items: center; gap: 18px; padding: 0 16px;
+  background: linear-gradient(180deg, rgba(16,18,26,.92), rgba(16,18,26,.55) 80%, transparent);
+  pointer-events: none; z-index: 5;
+}
+.brand { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #ffd23e; text-shadow: 0 2px 0 #7a4d00, 0 4px 10px rgba(0,0,0,.6); }
+.brand span { color: #ff7a2e; }
+.meters { display: flex; gap: 14px; margin-left: auto; }
+.meter { background: rgba(10,12,18,.72); border: 1px solid #3a4152; border-radius: 8px; padding: 4px 12px; text-align: center; min-width: 86px; }
+.meter label { display: block; font-size: 9px; letter-spacing: 2px; color: #9aa3b5; }
+.meter b { font-size: 19px; color: #fff; }
+.mode span { background: #ffd23e; color: #231a00; font-weight: 900; font-size: 12px; letter-spacing: 1px; padding: 6px 12px; border-radius: 20px; }
+#toolbar {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  background: rgba(14,16,23,.9); border: 1px solid #454e63; border-radius: 12px;
+  padding: 8px 12px; z-index: 5; max-width: 96vw;
+  box-shadow: 0 8px 30px rgba(0,0,0,.55);
+}
+#toolbar .group { display: flex; gap: 6px; padding-right: 10px; border-right: 1px solid #333b4d; }
+#toolbar .group:last-child { border-right: none; padding-right: 0; }
+#toolbar button {
+  font: inherit; font-size: 13px; font-weight: 700; color: #e8e4d8;
+  background: #262c3a; border: 1px solid #4a5468; border-radius: 8px;
+  padding: 7px 11px; cursor: pointer;
+}
+#toolbar button:hover { background: #35405a; border-color: #ffd23e; }
+#toolbar button.picked { background: #ffd23e; color: #231a00; border-color: #ffd23e; }
+#toolbar button.armed { background: #ff5a2e; color: #fff; border-color: #ff5a2e; }
+#toolbar .hint { font-size: 11px; color: #9aa3b5; width: 100%; text-align: center; }
+#toast {
+  position: absolute; top: 66px; left: 50%; transform: translateX(-50%);
+  background: rgba(10,12,18,.85); border: 1px solid #ffd23e; color: #ffd23e;
+  font-weight: 800; font-size: 15px; padding: 8px 18px; border-radius: 24px;
+  opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 6;
+}
+#toast.show { opacity: 1; }
+#help {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; background: rgba(10,12,20,.72); z-index: 10; text-align: center; padding: 20px;
+}
+#help h1 { font-size: 52px; letter-spacing: 4px; color: #ffd23e; text-shadow: 0 3px 0 #7a4d00, 0 8px 24px rgba(0,0,0,.7); }
+#help p { max-width: 640px; font-size: 16px; line-height: 1.5; color: #e8e4d8; }
+#help b { color: #ffd23e; }
+#btnPlay {
+  font: inherit; font-size: 19px; font-weight: 900; letter-spacing: 1px;
+  background: #ffd23e; color: #231a00; border: none; border-radius: 12px;
+  padding: 14px 34px; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 0 #b98a00, 0 10px 24px rgba(0,0,0,.5);
+}
+#btnPlay:hover { background: #ffe06a; }
+#help.hidden { display: none; }
